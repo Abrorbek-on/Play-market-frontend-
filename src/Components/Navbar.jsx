@@ -7,6 +7,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { useColorScheme } from "@mui/material/styles";
+import { Link } from "react-router-dom";
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -20,14 +21,32 @@ function Navbar() {
     return (
         <nav className="flex items-center justify-between px-6 py-4 bg-white dark:bg-gray-900 shadow-md relative transition-colors">
             <div className="w-[150px]">
-                <img src="/assets/googleplay.png" alt="google play" />
+                <Link to="/">
+                    <img src="/assets/googleplay.png" alt="google play" />
+                </Link>
             </div>
 
             <ul className="hidden md:flex space-x-8 text-gray-700 dark:text-gray-200 font-medium text-lg">
-                <li className="hover:text-green-600 cursor-pointer">{t("navbar.games")}</li>
-                <li className="hover:text-green-600 cursor-pointer">{t("navbar.apps")}</li>
-                <li className="hover:text-green-600 cursor-pointer">{t("navbar.books")}</li>
-                <li className="hover:text-green-600 cursor-pointer">{t("navbar.kids")}</li>
+                <li>
+                    <Link to="/ " className="hover:text-green-600 cursor-pointer">
+                        {t("navbar.games")}
+                    </Link>
+                </li>
+                <li>
+                    <Link to="/app" className="hover:text-green-600 cursor-pointer">
+                        {t("navbar.apps")}
+                    </Link>
+                </li>
+                <li>
+                    <Link to="/books" className="hover:text-green-600 cursor-pointer">
+                        {t("navbar.books")}
+                    </Link>
+                </li>
+                <li>
+                    <Link to="/kids" className="hover:text-green-600 cursor-pointer">
+                        {t("navbar.kids")}
+                    </Link>
+                </li>
             </ul>
 
             <div className="flex items-center space-x-4 text-gray-700 dark:text-gray-200">
@@ -65,10 +84,26 @@ function Navbar() {
             {menuOpen && (
                 <div className="absolute top-[70px] left-0 w-full bg-white dark:bg-gray-900 shadow-md md:hidden z-50 transition-colors">
                     <ul className="flex flex-col items-center space-y-4 py-6 text-gray-700 dark:text-gray-200 font-medium text-lg">
-                        <li className="hover:text-green-600 cursor-pointer">{t("navbar.games")}</li>
-                        <li className="hover:text-green-600 cursor-pointer">{t("navbar.apps")}</li>
-                        <li className="hover:text-green-600 cursor-pointer">{t("navbar.books")}</li>
-                        <li className="hover:text-green-600 cursor-pointer">{t("navbar.kids")}</li>
+                        <li>
+                            <Link to="/games" onClick={() => setMenuOpen(false)} className="hover:text-green-600">
+                                {t("navbar.games")}
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/apps" onClick={() => setMenuOpen(false)} className="hover:text-green-600">
+                                {t("navbar.apps")}
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/books" onClick={() => setMenuOpen(false)} className="hover:text-green-600">
+                                {t("navbar.books")}
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/kids" onClick={() => setMenuOpen(false)} className="hover:text-green-600">
+                                {t("navbar.kids")}
+                            </Link>
+                        </li>
                     </ul>
                 </div>
             )}
