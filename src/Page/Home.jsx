@@ -15,7 +15,7 @@ const games = [
         name: "Adventure Quest",
         company: "Adventure Corp.",
         imgMain: "/assets/image copy 2.png",
-        imgIcon: "/assets/image copy 2.png",
+        imgIcon: "/assets/image copy.png",
         endsOn: "11/05"
     },
     {
@@ -24,7 +24,7 @@ const games = [
         name: "Football League",
         company: "Sports Games Ltd.",
         imgMain: "/assets/image copy 2.png",
-        imgIcon: "/assets/image copy 2.png",
+        imgIcon: "/assets/image copy.png",
         endsOn: "12/05"
     },
     {
@@ -33,7 +33,7 @@ const games = [
         name: "Football League",
         company: "Sports Games Ltd.",
         imgMain: "/assets/image copy 2.png",
-        imgIcon: "/assets/image copy 2.png",
+        imgIcon: "/assets/image copy.png",
         endsOn: "12/05"
     },
     {
@@ -42,7 +42,7 @@ const games = [
         name: "Football League",
         company: "Sports Games Ltd.",
         imgMain: "/assets/image copy 2.png",
-        imgIcon: "/assets/image copy 2.png",
+        imgIcon: "/assets/image copy.png",
         endsOn: "12/05"
     },
 ];
@@ -389,6 +389,4 @@ function Home() {
     )
 }
 
-export default Home
-
-
+export default Home;
