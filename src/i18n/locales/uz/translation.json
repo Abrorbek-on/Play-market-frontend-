@@ -1,0 +1,43 @@
+{
+    "navbar": {
+        "games": "O‘yinlar",
+        "apps": "Ilovalar",
+        "books": "Kitoblar",
+        "kids": "Bolalar"
+    },
+    "sections": {
+        "topCharts": "Top reytinglar",
+        "install": "O‘rnatish",
+        "endsOn": "Tugash sanasi: {{date}}"
+    },
+    "footer": {
+        "googlePlay": "Google Play",
+        "playPass": "Play Pass",
+        "playPoints": "Play Points",
+        "giftCards": "Sovg‘a kartalari",
+        "redeem": "Kod ishlatish",
+        "refundPolicy": "Pulni qaytarish siyosati",
+        "kidsFamily": "Bolalar va Oila",
+        "parentGuide": "Ota-ona uchun qo‘llanma",
+        "familySharing": "Oila bilan ulashish",
+        "terms": "Xizmat shartlari",
+        "privacy": "Maxfiylik",
+        "about": "Google Play haqida",
+        "developers": "Dasturchilar",
+        "store": "Google do‘koni",
+        "vat": "Barcha narxlarga QQS kiritilgan",
+        "region": "O‘zbekiston (O‘zbekcha)"
+    },
+    "games": {
+        "1": {
+            "title": "Yangi sarguzasht va qiziqarli dunyoni kashf eting.",
+            "name": "Sarguzasht Sarguzasht",
+            "company": "Sarguzasht Korporatsiyasi"
+        },
+        "2": {
+            "title": "Do‘stlaringiz bilan qiziqarli o‘yinlarda bellashing.",
+            "name": "Futbol Ligasi",
+            "company": "Sport O‘yinlari MCHJ"
+        }
+    }
+}

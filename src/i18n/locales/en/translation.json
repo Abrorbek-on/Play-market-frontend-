@@ -1,0 +1,43 @@
+{
+    "navbar": {
+        "games": "Games",
+        "apps": "Apps",
+        "books": "Books",
+        "kids": "Kids"
+    },
+    "sections": {
+        "topCharts": "Top charts",
+        "install": "Install",
+        "endsOn": "Ends on {{date}}"
+    },
+    "footer": {
+        "googlePlay": "Google Play",
+        "playPass": "Play Pass",
+        "playPoints": "Play Points",
+        "giftCards": "Gift cards",
+        "redeem": "Redeem",
+        "refundPolicy": "Refund policy",
+        "kidsFamily": "Kids & Family",
+        "parentGuide": "Parent Guide",
+        "familySharing": "Family sharing",
+        "terms": "Terms of Service",
+        "privacy": "Privacy",
+        "about": "About Google Play",
+        "developers": "Developers",
+        "store": "Google Store",
+        "vat": "All prices include VAT.",
+        "region": "Uzbekistan (English)"
+    },
+    "games": {
+        "1": {
+            "title": "Explore the new world of adventure and fun.",
+            "name": "Adventure Quest",
+            "company": "Adventure Corp."
+        },
+        "2": {
+            "title": "Challenge your friends in exciting matches.",
+            "name": "Football League",
+            "company": "Sports Games Ltd."
+        }
+    }
+}
