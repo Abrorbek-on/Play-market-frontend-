@@ -8,6 +8,8 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+
 const games = [
     {
         id: 1,
@@ -227,11 +229,16 @@ function Home() {
                                     <div>
                                         <p className='text-[18px]'>{game.name} <br />{game.company}</p>
                                     </div>
-                                    <div className='ml-[150px]'>
-                                        <p className='bg-blue-100 rounded-2xl h-[30px] flex items-center justify-center cursor-pointer px-4'>
+                                    <div className="ml-[150px]">
+                                        <Link
+                                            to={`/install/${game.id}`} 
+                                            className="bg-blue-100 hover:bg-blue-200 rounded-2xl h-[36px] flex items-center justify-center cursor-pointer px-6 font-medium transition"
+                                        >
                                             Install
-                                        </p>
+                                        </Link>
                                     </div>
+
+
                                 </div>
                             </div>
                         </SwiperSlide>
@@ -250,10 +257,10 @@ function Home() {
                             key={device.id}
                             onClick={() => setActive(device.name)}
                             className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm sm:text-base transition 
-              ${active === device.name
+                            ${active === device.name
                                     ? "bg-green-100 text-green-700 border-green-500"
                                     : "text-gray-600 border-gray-300"}
-            `}
+                                    `}
                         >
                             {device.name}
                         </button>

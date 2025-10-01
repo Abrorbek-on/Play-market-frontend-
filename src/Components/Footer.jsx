@@ -6,7 +6,7 @@ function Footer() {
     const { t } = useTranslation();
 
     return (
-        <footer className="border-t px-4 py-10 text-sm text-gray-700">
+        <footer className="border-t px-4 py-10 text-sm text-gray-700 mt-[50px]">
             <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row md:justify-between gap-10 mb-8">
                 <div>
                     <h4 className="font-semibold mb-2">{t("footer.googlePlay")}</h4>
