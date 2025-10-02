@@ -272,33 +272,32 @@ function Home() {
                     spaceBetween={20}
                     slidesPerView={1}
                 >
-                   {slides.map((apps, pageIndex) => (
-    <SwiperSlide key={pageIndex}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {apps.map((app, index) => (
-                <div
-                    key={app.id}
-                    className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-100 transition"
-                >
-                    <span className="text-lg font-bold w-6">
-                        {pageIndex * 9 + index + 1}
-                    </span>
-                    <img
-                        src={app.img}
-                        alt={app.name}
-                        className="w-12 h-12 rounded-lg object-cover"
-                    />
-                    <div className="flex flex-col">
-                        <h3 className="font-semibold">{app.name}</h3>
-                        <p className="text-xs text-gray-500">{app.category}</p>
-                        <span className="text-sm">{app.rating}</span>
-                    </div>
-                </div>
-            ))}
-        </div>
-    </SwiperSlide>
-))}
-
+                    {slides.map((group, pageIndex) => (
+                        <SwiperSlide key={pageIndex}>
+                            <div className="grid grid-cols-3 gap-6 mt-5">
+                                {group.map((app, index) => (
+                                    <div
+                                        key={app.id}
+                                        className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 transition"
+                                    >
+                                        <span className="text-lg font-bold w-6">
+                                            {pageIndex * 9 + index + 1}
+                                        </span>
+                                        <img
+                                            src={app.img}
+                                            alt={app.name}
+                                            className="w-12 h-12 rounded-lg object-cover"
+                                        />
+                                        <div className="flex flex-col">
+                                            <h3 className="font-semibold">{app.name}</h3>
+                                            <p className="text-xs text-gray-500">{app.category}</p>
+                                            <span className="text-sm">{app.rating}</span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </SwiperSlide>
+                    ))}
                 </Swiper>
             </section>
 
