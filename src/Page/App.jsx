@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import Navbar from '../Components/Navbar'
-import Navbar2 from '../Components/Navbar2'
 import Footer from '../Components/Footer'
 import { ArrowRight } from 'lucide-react'
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -8,6 +7,7 @@ import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { Link } from 'react-router-dom';
 
 function Apps() {
 
@@ -57,7 +57,7 @@ function Apps() {
             title: "Truecaller: Phone Call Blocker",
             company: "Truecaller",
             age: "12+",
-            img: "/assets/Screenshot from 2025-09-29 12-47-16.png",
+            img: "/assets/image copy.png",
             percentage: "100%",
         },
         {
@@ -65,7 +65,7 @@ function Apps() {
             title: "Avast Security & VPN",
             company: "Avast",
             age: "7+",
-            img: "/assets/Screenshot from 2025-09-29 12-47-16.png",
+            img: "/assets/image copy.png",
             percentage: "95%",
         },
         {
@@ -73,7 +73,7 @@ function Apps() {
             title: "Kaspersky Mobile Security",
             company: "Kaspersky",
             age: "3+",
-            img: "/assets/Screenshot from 2025-09-29 12-47-16.png",
+            img: "/assets/image copy.png",
             percentage: "90%",
         },
     ];
@@ -181,11 +181,10 @@ function Apps() {
     return (
         <>
             <Navbar />
-            <Navbar2 />
 
 
 
-            <section className="max-w-[1400px] mx-auto mt-10">
+            <section className="max-w-[1400px] mx-auto mt-10 px-4">
                 <Swiper
                     modules={[Navigation, Pagination]}
                     navigation
@@ -195,52 +194,57 @@ function Apps() {
                 >
                     {appsdata.map((app) => (
                         <SwiperSlide key={app.id}>
-                            <div className="bg-white shadow rounded-2xl flex items-center overflow-hidden">
-                                <div className="flex-1 p-6">
-                                    <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
-                                        Update available
+                            <div className="bg-gradient-to-r from-white to-blue-50 shadow-xl rounded-3xl flex items-center overflow-hidden border border-gray-100">
+
+                                <div className="flex-1 p-8">
+                                    <span className="text-xs font-medium text-blue-600 bg-blue-100 px-3 py-1 rounded-full">
+                                        🔔 Update available
                                     </span>
-                                    <h2 className="text-2xl font-semibold mt-4 mb-6">
+
+                                    <h2 className="text-3xl font-bold text-gray-800 mt-6 mb-8">
                                         Choose your protection level
                                     </h2>
 
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-4">
                                         <img
                                             src={app.img}
                                             alt={app.title}
-                                            className="w-12 h-12 rounded-xl"
+                                            className="w-14 h-14 rounded-2xl shadow-md"
                                         />
                                         <div>
-                                            <p className="font-medium">{app.title}</p>
+                                            <p className="font-semibold text-lg">{app.title}</p>
                                             <p className="text-sm text-gray-500">
                                                 {app.company} • {app.age}
                                             </p>
                                         </div>
-                                        <button className="ml-auto bg-gray-200 hover:bg-gray-300 text-sm px-4 py-2 rounded-lg">
+                                        <button className="ml-auto bg-gradient-to-r from-green-500 to-green-600 text-white text-sm px-5 py-2 rounded-xl shadow hover:from-green-600 hover:to-green-700 transition-all duration-200">
                                             Install
                                         </button>
                                     </div>
                                 </div>
 
-                                <div className="relative w-1/2 bg-gradient-to-b from-blue-50 to-white p-6 flex justify-center items-center">
+                                <div className="relative w-1/2 bg-gradient-to-b from-blue-100 to-white p-8 flex justify-center items-center">
                                     <div className="text-center">
                                         <div className="relative">
-                                            <div className="w-40 h-72 mx-auto bg-white rounded-3xl border-2 border-gray-200 flex items-center justify-center shadow-md">
+                                            <div className="w-44 h-80 mx-auto bg-white rounded-[2rem] border-2 border-gray-200 flex items-center justify-center shadow-lg">
                                                 <div>
-                                                    <div className="text-green-600 text-4xl font-bold">
+                                                    <div className="text-green-600 text-5xl font-extrabold">
                                                         {app.percentage}
                                                     </div>
-                                                    <div className="mt-4">
-                                                        <div className="relative w-32 h-6 bg-gradient-to-r from-red-500 via-yellow-400 to-green-500 rounded-full overflow-hidden mx-auto">
-                                                            <div className="absolute right-0 top-0 bottom-0 w-6 bg-white border-2 border-green-500 rounded-full transform translate-x-1/2"></div>
+
+                                                    <div className="mt-6">
+                                                        <div className="relative w-36 h-6 bg-gradient-to-r from-red-500 via-yellow-400 to-green-500 rounded-full overflow-hidden mx-auto">
+                                                            <div className="absolute left-0 top-0 bottom-0 bg-white/40 animate-pulse w-full"></div>
+                                                            <div className="absolute right-0 top-0 bottom-0 w-6 bg-white border-2 border-green-500 rounded-full transform translate-x-1/2 shadow"></div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <button className="absolute right-4 top-1/2 -translate-y-1/2 bg-white shadow p-2 rounded-full hover:bg-gray-100">
-                                        <ArrowRight size={20} />
+
+                                    <button className="absolute right-4 top-1/2 -translate-y-1/2 bg-white shadow-md p-3 rounded-full hover:bg-gray-100 transition">
+                                        <ArrowRight size={22} className="text-gray-700" />
                                     </button>
                                 </div>
                             </div>
@@ -304,47 +308,53 @@ function Apps() {
                 </Swiper>
             </section>
 
-            <section className='max-w-[1400px] m-auto mt-6'>
+            <section className="max-w-[1400px] mx-auto mt-10 px-4">
                 <Swiper
                     modules={[Navigation, Pagination]}
                     navigation
                     pagination={{ clickable: true }}
-                    spaceBetween={20}
+                    spaceBetween={30}
                     slidesPerView={2.5}
+                    className="pb-10"
                 >
                     {games.map((game) => (
                         <SwiperSlide key={game.id}>
-                            <div className='relative'>
-                                <div className='absolute z-1'>
+                            <div className="relative group">
+                                <div className="overflow-hidden rounded-2xl shadow-lg">
                                     <img
                                         src={game.imgMain}
                                         alt={game.name}
-                                        className='w-[500px] h-[400px] rounded-2xl object-cover'
+                                        className="w-full h-[400px] object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
                                     />
                                 </div>
 
-                                <div className='relative z-10 rounded-tl-2xl rounded-br-2xl bg-white border w-[140px]'>
-                                    <p className='text-black p-2 text-center'>Ends on {game.endsOn}</p>
+                                <div className="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-sm font-semibold rounded-tl-2xl rounded-br-2xl px-4 py-1 shadow-md">
+                                    Ends on {game.endsOn}
                                 </div>
 
-                                <div className='relative z-10 mt-[180px] p-6'>
-                                    <p className='text-[22px] font-bold'>{game.title}</p>
+                                <div className="absolute bottom-24 left-6 text-white drop-shadow-lg">
+                                    <p className="text-2xl font-bold">{game.title}</p>
                                 </div>
 
-                                <div className='relative z-10 flex items-center gap-4 mt-4 ml-6'>
-                                    <img
-                                        src={game.imgIcon}
-                                        alt={`${game.name} icon`}
-                                        className='w-12 h-12 rounded-full object-cover'
-                                    />
-                                    <div>
-                                        <p className='text-[18px]'>{game.name} <br />{game.company}</p>
+                                <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between bg-white/90 backdrop-blur-md rounded-xl p-4 shadow-lg">
+                                    <div className="flex items-center gap-4">
+                                        <img
+                                            src={game.imgIcon}
+                                            alt={`${game.name} icon`}
+                                            className="w-12 h-12 rounded-full object-cover border border-gray-200"
+                                        />
+                                        <div>
+                                            <p className="text-lg font-semibold text-gray-800">{game.name}</p>
+                                            <p className="text-sm text-gray-500">{game.company}</p>
+                                        </div>
                                     </div>
-                                    <div className='ml-[150px]'>
-                                        <p className='bg-blue-100 rounded-2xl h-[30px] flex items-center justify-center cursor-pointer px-4'>
-                                            Install
-                                        </p>
-                                    </div>
+
+                                    <Link
+                                        to={`/install/${game.id}`}
+                                        className="bg-gradient-to-r from-blue-400 to-indigo-500 hover:from-blue-500 hover:to-indigo-600 text-white rounded-2xl h-[40px] px-6 flex items-center justify-center font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+                                    >
+                                        Install
+                                    </Link>
                                 </div>
                             </div>
                         </SwiperSlide>
@@ -358,3 +368,4 @@ function Apps() {
 }
 
 export default Apps
+

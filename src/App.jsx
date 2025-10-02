@@ -22,9 +22,6 @@ function App() {
                 <Route path="/install/:id" element={<AppDetail />} />
 
 
-
-
-
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<LoginForm />} />
                 <Route path="/send" element={<SendPage />} />

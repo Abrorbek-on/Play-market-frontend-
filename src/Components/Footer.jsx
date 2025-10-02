@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Youtube, Instagram, Github, Send } from "lucide-react";
 
 function Footer() {
     const [active, setActive] = useState("Top free");
@@ -38,9 +39,24 @@ function Footer() {
                     <span>{t("footer.vat")}</span>
                 </div>
 
+                <div className="flex gap-4 text-gray-600">
+                    <a href="https://@abrorbekkarimov1                                      " target="_blank" rel="noopener noreferrer" className="hover:text-red-600">
+                        <Youtube size={22} />
+                    </a>
+                    <a href="https://t.me/ka0o9" target="_blank" rel="noopener noreferrer" className="hover:text-blue-500">
+                        <Send size={22} />
+                    </a>
+                    <a href="https://github.com/Abrorbek-on" target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+                        <Github size={22} />
+                    </a>
+                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" className="hover:text-pink-600">
+                        <Instagram size={22} />
+                    </a>
+                </div>
+
                 <div className="text-gray-600">
                     {t("footer.region")}
-                </div>
+                </div>                                                      
             </div>
         </footer>
     );

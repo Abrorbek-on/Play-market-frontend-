@@ -1,7 +1,6 @@
 'use client'
 import React, { useState } from 'react'
 import Navbar from '../Components/Navbar'
-import Navbar2 from '../Components/Navbar2'
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -9,11 +8,12 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { Github, Instagram, Send, Youtube } from 'lucide-react';
 
 const games = [
     {
         id: 1,
-        title: "Explore the new world of adventure and fun.",
+        title: "Explore the new world of adventure and",
         name: "Adventure Quest",
         company: "Adventure Corp.",
         imgMain: "/assets/image copy 2.png",
@@ -189,63 +189,61 @@ function Home() {
     return (
         <>
             <Navbar />
-            <Navbar2 />
 
 
-
-            <section className='max-w-[1400px] m-auto mt-6'>
+            <section className="max-w-[1400px] mx-auto mt-10 px-4">
                 <Swiper
                     modules={[Navigation, Pagination]}
                     navigation
                     pagination={{ clickable: true }}
-                    spaceBetween={20}
+                    spaceBetween={30}
                     slidesPerView={2.5}
+                    className="pb-10"
                 >
                     {games.map((game) => (
                         <SwiperSlide key={game.id}>
-                            <div className='relative'>
-                                <div className='absolute z-1'>
+                            <div className="relative group">
+                                <div className="overflow-hidden rounded-2xl shadow-lg">
                                     <img
                                         src={game.imgMain}
                                         alt={game.name}
-                                        className='w-[500px] h-[400px] rounded-2xl object-cover'
+                                        className="w-full h-[400px] object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
                                     />
                                 </div>
 
-                                <div className='relative z-10 rounded-tl-2xl rounded-br-2xl bg-white border w-[140px]'>
-                                    <p className='text-black p-2 text-center'>Ends on {game.endsOn}</p>
+                                <div className="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-sm font-semibold rounded-tl-2xl rounded-br-2xl px-4 py-1 shadow-md">
+                                    Ends on {game.endsOn}
                                 </div>
 
-                                <div className='relative z-10 mt-[180px] p-6'>
-                                    <p className='text-[22px] font-bold'>{game.title}</p>
+                                <div className="absolute bottom-30 left-6 text-white drop-shadow-lg">
+                                    <p className="text-2xl font-bold">{game.title}</p>
                                 </div>
 
-                                <div className='relative z-10 flex items-center gap-4 mt-4 ml-6'>
-                                    <img
-                                        src={game.imgIcon}
-                                        alt={`${game.name} icon`}
-                                        className='w-12 h-12 rounded-full object-cover'
-                                    />
-                                    <div>
-                                        <p className='text-[18px]'>{game.name} <br />{game.company}</p>
-                                    </div>
-                                    <div className="ml-[150px]">
-                                        <Link
-                                            to={`/install/${game.id}`} 
-                                            className="bg-blue-100 hover:bg-blue-200 rounded-2xl h-[36px] flex items-center justify-center cursor-pointer px-6 font-medium transition"
-                                        >
-                                            Install
-                                        </Link>
+                                <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between bg-white/90 backdrop-blur-md rounded-xl p-4 shadow-lg">
+                                    <div className="flex items-center gap-4">
+                                        <img
+                                            src={game.imgIcon}
+                                            alt={`${game.name} icon`}
+                                            className="w-12 h-12 rounded-full object-cover border border-gray-200"
+                                        />
+                                        <div>
+                                            <p className="text-lg font-semibold text-gray-800">{game.name}</p>
+                                            <p className="text-sm text-gray-500">{game.company}</p>
+                                        </div>
                                     </div>
 
-
+                                    <Link
+                                        to={`/install/${game.id}`}
+                                        className="bg-gradient-to-r from-blue-400 to-indigo-500 hover:from-blue-500 hover:to-indigo-600 text-white rounded-2xl h-[40px] px-6 flex items-center justify-center font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+                                    >
+                                        Install
+                                    </Link>
                                 </div>
                             </div>
                         </SwiperSlide>
                     ))}
                 </Swiper>
             </section>
-
 
 
             <section className="max-w-[1400px] mx-auto mt-10">
@@ -257,10 +255,10 @@ function Home() {
                             key={device.id}
                             onClick={() => setActive(device.name)}
                             className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm sm:text-base transition 
-                            ${active === device.name
+                                ${active === device.name
                                     ? "bg-green-100 text-green-700 border-green-500"
                                     : "text-gray-600 border-gray-300"}
-                                    `}
+                                        `}
                         >
                             {device.name}
                         </button>
@@ -276,7 +274,7 @@ function Home() {
                 >
                     {slides.map((group, pageIndex) => (
                         <SwiperSlide key={pageIndex}>
-                            <div className="grid grid-cols-3 gap-6">
+                            <div className="grid grid-cols-3 gap-6 mt-5">
                                 {group.map((app, index) => (
                                     <div
                                         key={app.id}
@@ -303,7 +301,8 @@ function Home() {
                 </Swiper>
             </section>
 
-            <section className='max-w-[1400px] m-auto'>
+            <section className="max-w-[1400px] m-auto mt-[20px]">
+                <strong className="text-[25px]">Last games</strong>
                 <div className="p-6">
                     <Swiper
                         spaceBetween={20}
@@ -315,23 +314,25 @@ function Home() {
                         breakpoints={{
                             320: { slidesPerView: 1 },
                             640: { slidesPerView: 2 },
-                            1024: { slidesPerView: 3 }
+                            1024: { slidesPerView: 3 },
                         }}
                     >
                         {game.map((game) => (
                             <SwiperSlide key={game.id}>
-                                <div className="rounded-xl shadow-lg overflow-hidden bg-white">
-                                    <div className="relative w-full h-50">
+                                <div className="rounded-xl shadow-md overflow-hidden bg-white hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+
+                                    <div className="relative w-full h-48 group">
                                         <img
                                             src={game.image}
                                             alt={game.title}
                                             className="w-full h-full object-cover"
                                         />
-                                        <div className="absolute inset-0 flex items-center justify-center">
-                                            <div className="w-12 h-12 bg-black bg-opacity-60 rounded-full flex items-center justify-center">
+
+                                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
+                                            <div className="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center transform scale-75 group-hover:scale-100 transition duration-300 shadow-lg">
                                                 <svg
                                                     xmlns="http://www.w3.org/2000/svg"
-                                                    className="w-6 h-6 text-white"
+                                                    className="w-7 h-7 text-white"
                                                     fill="currentColor"
                                                     viewBox="0 0 24 24"
                                                 >
@@ -341,14 +342,14 @@ function Home() {
                                         </div>
                                     </div>
 
-                                    <div className="flex items-start p-3 space-x-3">
+                                    <div className="flex items-start p-4 gap-3">
                                         <img
                                             src={game.icon}
                                             alt={game.title}
-                                            className="w-12 h-12 rounded-lg object-cover"
+                                            className="w-12 h-12 rounded-lg object-cover shadow"
                                         />
                                         <div>
-                                            <h3 className="font-bold text-base">{game.title}</h3>
+                                            <h3 className="font-semibold text-gray-800">{game.title}</h3>
                                             <p className="text-gray-500 text-sm">{game.category}</p>
                                             <p className="text-yellow-500 text-sm">⭐ {game.rating}</p>
                                         </div>
@@ -361,9 +362,8 @@ function Home() {
             </section>
 
 
-            <footer className="border-t px-4 py-10 text-sm text-gray-700">
+            <footer className="border-t px-4 py-10 text-sm text-gray-700 mt-[50px]">
                 <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row md:justify-between gap-10 mb-8">
-
                     <div>
                         <h4 className="font-semibold mb-2">{t("footer.googlePlay")}</h4>
                         <ul className="space-y-1">
@@ -392,6 +392,21 @@ function Home() {
                         <a href="#" className="hover:underline">{t("footer.developers")}</a>
                         <a href="#" className="hover:underline">{t("footer.store")}</a>
                         <span>{t("footer.vat")}</span>
+                    </div>
+
+                    <div className="flex gap-4 text-gray-600">
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="hover:text-red-600">
+                            <Youtube size={22} />
+                        </a>
+                        <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" className="hover:text-blue-500">
+                            <Send size={22} />
+                        </a>
+                        <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
+                            <Github size={22} />
+                        </a>
+                        <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" className="hover:text-pink-600">
+                            <Instagram size={22} />
+                        </a>
                     </div>
 
                     <div className="text-gray-600">

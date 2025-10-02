@@ -245,7 +245,7 @@ function Books() {
                 >
                     {slides.map((group, pageIndex) => (
                         <SwiperSlide key={pageIndex}>
-                            <div className="grid grid-cols-3 gap-6">
+                            <div className="grid grid-cols-3 gap-6 mt-5">
                                 {group.map((app, index) => (
                                     <div
                                         key={app.id}
