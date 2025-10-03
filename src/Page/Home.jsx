@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Navbar from '../Components/Navbar'
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
@@ -10,44 +10,6 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Github, Instagram, Send, Youtube } from 'lucide-react';
 
-const games = [
-    {
-        id: 1,
-        title: "Explore the new world of adventure and",
-        name: "Adventure Quest",
-        company: "Adventure Corp.",
-        imgMain: "/assets/image copy 2.png",
-        imgIcon: "/assets/image copy.png",
-        endsOn: "11/05"
-    },
-    {
-        id: 2,
-        title: "Challenge your friends in exciting matches.",
-        name: "Football League",
-        company: "Sports Games Ltd.",
-        imgMain: "/assets/image copy 2.png",
-        imgIcon: "/assets/image copy.png",
-        endsOn: "12/05"
-    },
-    {
-        id: 3,
-        title: "Challenge your friends in exciting matches.",
-        name: "Football League",
-        company: "Sports Games Ltd.",
-        imgMain: "/assets/image copy 2.png",
-        imgIcon: "/assets/image copy.png",
-        endsOn: "12/05"
-    },
-    {
-        id: 4,
-        title: "Challenge your friends in exciting matches.",
-        name: "Football League",
-        company: "Sports Games Ltd.",
-        imgMain: "/assets/image copy 2.png",
-        imgIcon: "/assets/image copy.png",
-        endsOn: "12/05"
-    },
-];
 
 function chunkArray(array, size) {
     const result = [];
@@ -56,92 +18,12 @@ function chunkArray(array, size) {
     }
     return result;
 }
+
 const devices = [
     { id: 1, name: "Top free", },
     { id: 2, name: "Top grossing", },
     { id: 3, name: "Top paid", },
 ];
-const appsData = {
-    "Top free": [
-        {
-            id: 1,
-            name: "Subway Surfers",
-            img: "/assets/image copy.png",
-            category: "Action · Runner · Arcade · Offline",
-            rating: "4.5 ★",
-        },
-        {
-            id: 2,
-            name: "Dream League Soccer 2025",
-            img: "/assets/image copy.png",
-            category: "Sports · Soccer · Casual · Offline",
-            rating: "4.0 ★",
-        },
-        {
-            id: 3,
-            name: "Special Forces Group 2",
-            img: "/assets/image copy.png",
-            category: "Action · Tactical shooter · Offline · Military",
-            rating: "4.4 ★",
-        },
-        {
-            id: 4,
-            name: "EA SPORTS FC™ Mobile Soccer",
-            img: "/assets/image copy.png",
-            category: "Sports · Soccer · Sports",
-            rating: "4.6 ★",
-        },
-    ],
-
-    "Top grossing": [
-        {
-            id: 5,
-            name: "Roblox",
-            img: "/assets/image copy.png",
-            category: "Adventure · Simulation · Sandbox · Casual",
-            rating: "4.5 ★",
-        },
-        {
-            id: 6,
-            name: "Stickman Party 234 MiniGames",
-            img: "/assets/image copy.png",
-            category: "Arcade · Board · Party · Casual",
-            rating: "4.4 ★",
-        },
-        {
-            id: 7,
-            name: "PUBG MOBILE",
-            img: "/assets/image copy.png",
-            category: "Action · Tactical shooter · Multiplayer",
-            rating: "4.7 ★",
-        },
-        {
-            id: 8,
-            name: "Prison Escape Journey",
-            img: "/assets/image copy.png",
-            category: "Simulation",
-            rating: "4.5 ★",
-        },
-    ],
-
-    "Top paid": [
-        {
-            id: 9,
-            name: "Minecraft",
-            img: "/assets/image copy.png",
-            category: "Simulation · Sandbox · Offline · Single play",
-            rating: "4.3 ★",
-        },
-        {
-            id: 10,
-            name: "Special Forces Group 2",
-            img: "/assets/image copy.png",
-            category: "Action · Shooter",
-            rating: "4.4 ★",
-        },
-    ],
-};
-
 
 
 const game = [
@@ -179,13 +61,41 @@ const game = [
     }
 ];
 
+
 function Home() {
     const [active, setActive] = useState("Top free");
+
     const { t } = useTranslation();
 
-    const apps = appsData[active] || [];
-    const filteredApps = appsData[active] || [];
-    const slides = chunkArray(filteredApps, 9);
+    const [games, setGames] = useState([]);
+
+    useEffect(() => {
+        fetch("http://localhost:5000/games")
+            .then((res) => res.json())
+            .then((data) => setGames(data))
+            .catch((err) => console.error(err));
+    }, []);
+
+    // const apps = appsData[active] || [];
+    // const filteredApps = appsData[active] || [];
+
+    const [topApps, setTopApps] = useState([]);
+
+    useEffect(() => {
+        console.log('Fetching topApps for', active);
+        fetch(`http://localhost:5000/apps/category/${encodeURIComponent(active)}`)
+            .then(res => res.json())
+            .then(data => {
+                console.log(data);
+                setTopApps(data)
+            })
+            .catch(err => console.error(err));
+    }, [active]);
+
+
+    const slides = chunkArray(topApps, 9);
+
+
     return (
         <>
             <Navbar />
