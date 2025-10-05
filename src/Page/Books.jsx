@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Navbar from '../Components/Navbar'
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
@@ -100,93 +100,33 @@ function Books() {
         { id: 2, name: "Top grossing", },
         { id: 3, name: "Top paid", },
     ];
-    const appsData = {
-        "Top free": [
-            {
-                id: 1,
-                name: "Subway Surfers",
-                img: "assets/image copy 4.png",
-                category: "Action · Runner · Arcade · Offline",
-                rating: "4.5 ★",
-            },
-            {
-                id: 2,
-                name: "Dream League Soccer 2025",
-                img: "assets/image copy 4.png",
-                category: "Sports · Soccer · Casual · Offline",
-                rating: "4.0 ★",
-            },
-            {
-                id: 3,
-                name: "Special Forces Group 2",
-                img: "assets/image copy 4.png",
-                category: "Action · Tactical shooter · Offline · Military",
-                rating: "4.4 ★",
-            },
-            {
-                id: 4,
-                name: "EA SPORTS FC™ Mobile Soccer",
-                img: "assets/image copy 4.png",
-                category: "Sports · Soccer · Sports",
-                rating: "4.6 ★",
-            },
-        ],
-
-        "Top grossing": [
-            {
-                id: 5,
-                name: "Roblox",
-                img: "assets/image copy 4.png",
-                category: "Adventure · Simulation · Sandbox · Casual",
-                rating: "4.5 ★",
-            },
-            {
-                id: 6,
-                name: "Stickman Party 234 MiniGames",
-                img: "assets/image copy 4.png",
-                category: "Arcade · Board · Party · Casual",
-                rating: "4.4 ★",
-            },
-            {
-                id: 7,
-                name: "PUBG MOBILE",
-                img: "assets/image copy 4.png",
-                category: "Action · Tactical shooter · Multiplayer",
-                rating: "4.7 ★",
-            },
-            {
-                id: 8,
-                name: "Prison Escape Journey",
-                img: "assets/image copy 4.png",
-                category: "Simulation",
-                rating: "4.5 ★",
-            },
-        ],
-
-        "Top paid": [
-            {
-                id: 9,
-                name: "Minecraft",
-                img: "assets/image copy 4.png",
-                category: "Simulation · Sandbox · Offline · Single play",
-                rating: "4.3 ★",
-            },
-            {
-                id: 10,
-                name: "Special Forces Group 2",
-                img: "assets/image copy 4.png",
-                category: "Action · Shooter",
-                rating: "4.4 ★",
-            },
-        ],
-    };
-
     const [active, setActive] = useState("Top free");
+    const [topApps, setTopApps] = useState([]);
+
+    useEffect(() => {
+        console.log('Fetching topApps for', active);
+        fetch(`http://localhost:5000/apps/category/${encodeURIComponent(active)}`)
+            .then(res => res.json())
+            .then(data => {
+                console.log(data);
+                setTopApps(data);
+            })
+            .catch(err => console.error(err));
+    }, [active]);
+    useEffect(() => {
+        fetch("http://localhost:5000/apps/page/book")
+            .then(res => res.json())
+            .then(data => setTopApps(data))
+            .catch(err => console.error(err));
+    }, []);
+
+
+    const slides = chunkArray(topApps, 9);
+
     const { t } = useTranslation();
 
-    const apps = appsData[active] || [];
-    const filteredApps = appsData[active] || [];
-    const slides = chunkArray(filteredApps, 9);
+    // const apps = appsData[active] || [];
+    // const filteredApps = appsData[active] || [];
 
     return (
         <>

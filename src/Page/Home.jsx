@@ -26,41 +26,6 @@ const devices = [
 ];
 
 
-const game = [
-    {
-        id: 1,
-        title: "Dr. Driving 2",
-        category: "Racing · Simulation",
-        rating: 4.1,
-        image: "/assets/image copy.png",
-        icon: "/assets/image copy.png",
-    },
-    {
-        id: 2,
-        title: "Subway Surfers",
-        category: "Action · Runner",
-        rating: 4.5,
-        image: "/assets/image copy.png",
-        icon: "/assets/image copy.png",
-    },
-    {
-        id: 3,
-        title: "Extreme Car Driving Simulator",
-        category: "Racing · Simulation",
-        rating: 4.3,
-        image: "/assets/image copy.png",
-        icon: "/assets/image copy.png",
-    },
-    {
-        id: 4,
-        title: "Extreme Car Driving Simulator",
-        category: "Racing · Simulation",
-        rating: 4.3,
-        image: "/assets/image copy.png",
-        icon: "/assets/image copy.png",
-    }
-];
-
 
 function Home() {
     const [active, setActive] = useState("Top free");
@@ -91,9 +56,26 @@ function Home() {
             })
             .catch(err => console.error(err));
     }, [active]);
+    useEffect(() => {
+        fetch("http://localhost:5000/apps/page/game")
+            .then(res => res.json())
+            .then(data => setTopApps(data))
+            .catch(err => console.error(err));
+    }, []);
+
 
 
     const slides = chunkArray(topApps, 9);
+
+    const [lastGames, setLastGames] = useState([]);
+
+    useEffect(() => {
+        fetch("http://localhost:5000/lastgames")
+            .then(res => res.json())
+            .then(data => setLastGames(data))
+            .catch(err => console.error(err));
+    }, []);
+
 
 
     return (
@@ -227,46 +209,41 @@ function Home() {
                             1024: { slidesPerView: 3 },
                         }}
                     >
-                        {game.map((game) => (
+                        {lastGames.map((game) => (
                             <SwiperSlide key={game.id}>
                                 <div className="rounded-xl shadow-md overflow-hidden bg-white hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
-
                                     <div className="relative w-full h-48 group">
-                                        <img
-                                            src={game.image}
-                                            alt={game.title}
-                                            className="w-full h-full object-cover"
-                                        />
-
+                                        <img src={game.image} alt={game.title} className="w-full h-full object-cover" />
                                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition duration-300">
                                             <div className="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center transform scale-75 group-hover:scale-100 transition duration-300 shadow-lg">
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    className="w-7 h-7 text-white"
-                                                    fill="currentColor"
-                                                    viewBox="0 0 24 24"
-                                                >
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
                                                     <path d="M8 5v14l11-7z" />
                                                 </svg>
                                             </div>
                                         </div>
                                     </div>
-
                                     <div className="flex items-start p-4 gap-3">
-                                        <img
-                                            src={game.icon}
-                                            alt={game.title}
-                                            className="w-12 h-12 rounded-lg object-cover shadow"
-                                        />
+                                        <img src={game.icon} alt={game.title} className="w-12 h-12 rounded-lg object-cover shadow" />
                                         <div>
                                             <h3 className="font-semibold text-gray-800">{game.title}</h3>
                                             <p className="text-gray-500 text-sm">{game.category}</p>
                                             <p className="text-yellow-500 text-sm">⭐ {game.rating}</p>
                                         </div>
+                                        <div className='ml-[130px]'>
+                                            <Link
+                                                to={`/installl/${game.id}`}
+                                                className="bg-gradient-to-r from-blue-400 to-indigo-500 hover:from-blue-500 hover:to-indigo-600 text-white rounded-2xl h-[40px] px-6 flex items-center justify-center font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+                                            >
+                                                Install
+                                            </Link>
+
+                                        </div>
+
                                     </div>
                                 </div>
                             </SwiperSlide>
                         ))}
+
                     </Swiper>
                 </div>
             </section>

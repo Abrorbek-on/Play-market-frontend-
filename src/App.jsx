@@ -6,9 +6,10 @@ import LoginForm from "./Auth/Login";
 import SendPage from "./Auth/Send";
 import VerifyPage from "./Auth/Verify";
 import Apps from "./Page/App";
-import AppDetail from "./Page/install";
 import Books from "./Page/Books";
 import Kids from "./Page/Kids";
+import AppDetail from "./Install/install";
+import LastGameDetail from "./Install/lastgame";
 
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
                 <Route path="/books" element={<Books />} />
                 <Route path="/kids" element={<Kids />} />
                 <Route path="/install/:id" element={<AppDetail />} />
+                <Route path="/installl/:id" element={<LastGameDetail />} />
 
 
                 <Route path="/register" element={<Register />} />
