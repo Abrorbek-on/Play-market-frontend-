@@ -18,7 +18,7 @@ export default function AppDetail() {
                 setGame(foundGame || null);
             })
             .catch((err) => console.error(err));
-    }, [id]);
+    }, [id]);   
 
     if (!game) {
         return <div className="text-center text-red-500 mt-10">Game not found</div>;

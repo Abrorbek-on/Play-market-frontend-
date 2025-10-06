@@ -23,7 +23,7 @@ function Kids() {
         { id: "FROM_9_TO_12", label: "Ages 9-12" },
     ];
 
-    const filteredApps =
+    const filteredApps =        
         active === "ALL"
             ? appsData
             : appsData.filter(app => app.ageGroup === active);
