@@ -9,84 +9,6 @@ import Footer from '../Components/Footer';
 import { useTranslation } from 'react-i18next';
 
 function Books() {
-    const booksData = [
-        {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        },
-        {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        },
-        {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        }, {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        }, {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        }, {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        }, {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        }, {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        }, {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        }, {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        }, {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        }, {
-            img: "assets/image copy 4.png",
-            title: "Icon image Ratan Tata: A Titan of Industry, Humanity ...",
-            rating: 4.5,
-            oldPrice: 0.25,
-            newPrice: 0.17,
-        },
-    ];
-
 
     function chunkArray(array, size) {
         const result = [];
@@ -119,6 +41,15 @@ function Books() {
             .then(data => setTopApps(data))
             .catch(err => console.error(err));
     }, []);
+
+    const [booksData, setbooksData] = useState([])
+
+    useEffect(() => {
+        fetch("http://localhost:5000/books")
+            .then(res => res.json())
+            .then(data => setbooksData(data))
+            .catch(err => console.error(err));
+    }, [])
 
 
     const slides = chunkArray(topApps, 9);

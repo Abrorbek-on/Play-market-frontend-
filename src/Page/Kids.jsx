@@ -1,52 +1,32 @@
-import React, { useState } from 'react'
-import Navbar from '../Components/Navbar'
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import Footer from '../Components/Footer';
+import React, { useState, useEffect } from "react";
+import Navbar from "../Components/Navbar";
+import Footer from "../Components/Footer";
 
 function Kids() {
-    const [active, setActive] = useState("all");
+    const [active, setActive] = useState("ALL");
+    const [appsData, setAppsData] = useState([]);
+
+    useEffect(() => {
+        fetch("http://localhost:5000/kids-games")
+            .then(res => res.json())
+            .then(data => {
+                console.log("Fetched data:", data);
+                setAppsData(data);
+            })
+            .catch(err => console.error("Error fetching data:", err));
+    }, []);
 
     const filters = [
-        { id: "all", label: "All ages up to 12" },
-        { id: "up5", label: "Ages up to 5" },
-        { id: "6-8", label: "Ages 6-8" },
-        { id: "9-12", label: "Ages 9-12" },
+        { id: "ALL", label: "All ages up to 12" },
+        { id: "UP_TO_5", label: "Ages up to 5" },
+        { id: "FROM_6_TO_8", label: "Ages 6-8" },
+        { id: "FROM_9_TO_12", label: "Ages 9-12" },
     ];
 
-    const appsData = {
-        all: [
-            { img: "/assets/image copy.png", title: "Toca Boca Jr", rating: 4.1 },
-            { img: "/assets/image copy.png", title: "My Town World - Mega Doll City", rating: 3.8 },
-            { img: "/assets/image copy.png", title: "ABC Tracing alphabets for kids", rating: 4.0 },
-            { img: "/assets/image copy.png", title: "Timpy Town World: Kids Games", rating: 4.2 },
-            { img: "/assets/image copy.png", title: "Timpy Town World: Kids Games", rating: 4.2 },
-            { img: "/assets/image copy.png", title: "Timpy Town World: Kids Games", rating: 4.2 },
-            { img: "/assets/image copy.png", title: "Timpy Town World: Kids Games", rating: 4.2 },
-            { img: "/assets/image copy.png", title: "Timpy Town World: Kids Games", rating: 4.2 },
-            { img: "/assets/image copy.png", title: "Timpy Town World: Kids Games", rating: 4.2 },
-            { img: "/assets/image copy.png", title: "Timpy Town World: Kids Games", rating: 4.2 },
-            { img: "/assets/image copy.png", title: "Timpy Town World: Kids Games", rating: 4.2 },
-        ],
-        up5: [
-            { img: "/assets/image copy.png", title: "Unicorn Games for 2+ Year Olds", rating: 3.6 },
-            { img: "/assets/image copy.png", title: "LEGO® DUPLO® World", rating: 3.8 },
-            { img: "/assets/image copy.png", title: "Baby Games 123", rating: 4.2 },
-        ],
-        "6-8": [
-            { img: "/assets/image copy.png", title: "Math Adventure 6+", rating: 4.3 },
-            { img: "/assets/image copy.png", title: "Reading Quest", rating: 4.0 },
-            { img: "/assets/image copy.png", title: "Puzzle Master Kids", rating: 4.5 },
-        ],
-        "9-12": [
-            { img: "/assets/image copy.png", title: "Subway Surfers", rating: 4.5 },
-            { img: "/assets/image copy.png", title: "Dream League Soccer 2025", rating: 4.0 },
-            { img: "/assets/image copy.png", title: "Minecraft", rating: 4.3 },
-        ],
-    };
+    const filteredApps =
+        active === "ALL"
+            ? appsData
+            : appsData.filter(app => app.ageGroup === active);
 
     return (
         <>
@@ -63,11 +43,12 @@ function Kids() {
                 ></video>
             </div>
 
-            <section className='max-w-[1400px] m-auto'>
-                <div className='text-center text-[30px] mt-6'>
+            <section className="max-w-[1400px] m-auto px-4">
+                <div className="text-center text-[30px] mt-6">
                     <strong>Teacher Approved apps & games</strong>
                 </div>
-                <div className="flex gap-3 justify-center mt-[20px]">
+
+                <div className="flex flex-wrap gap-3 justify-center mt-[20px]">
                     {filters.map((filter) => (
                         <button
                             key={filter.id}
@@ -85,20 +66,25 @@ function Kids() {
                 <div className="bg-[#11485a] text-white h-[300px] rounded-xl max-w-[1400px] mx-auto mt-12 p-10 flex justify-between items-center">
                     <div>
                         <h2 className="text-[40px] font-bold">Stand Up to Bullying</h2>
-                        <p className="mt-2 text-[30px] opacity-90">Celebrate empathy &amp; courage</p>
+                        <p className="mt-2 text-[30px] opacity-90">Celebrate empathy & courage</p>
                     </div>
                     <div className="text-right font-bold text-7xl leading-tight">
-                        ACT <span className="bg-white text-[#11485a] px-2 py-0.5 rounded ml-2">TO</span>
+                        ACT{" "}
+                        <span className="bg-white text-[#11485a] px-2 py-0.5 rounded ml-2">TO</span>
                         <br />CHANGE
                     </div>
                 </div>
 
-                <h2 className="text-[28px] font-bold mb-6">New & updated</h2>
+                <h2 className="text-[28px] font-bold mb-6 mt-10">New & updated</h2>
 
-                <div className='grid grid-cols-8'>
-                    {appsData[active]?.map((app, index) => (
-                        <div className="min-w-[150px] text-center mt-[20px] w-[50px]">
-                            <img src={app.img} alt={app.title} className="w-[130px] h-[120px] rounded-xl mx-auto" />
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-8 gap-6">
+                    {filteredApps.map((app, index) => (
+                        <div key={index} className="text-center">
+                            <img
+                                src={app.img}
+                                alt={app.title}
+                                className="w-[130px] h-[120px] rounded-xl mx-auto object-cover"
+                            />
                             <p className="mt-2 text-[16px] font-medium">{app.title}</p>
                             <p className="text-sm text-gray-600">{app.rating} ★</p>
                         </div>
@@ -108,7 +94,7 @@ function Kids() {
 
             <Footer />
         </>
-    )
+    );
 }
 
-export default Kids
+export default Kids;

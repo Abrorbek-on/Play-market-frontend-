@@ -31,7 +31,7 @@ export default function LastGameDetail() {
                 <img
                     src={getImageSrc(game.image)}
                     alt={game.title}
-                    className="absolute inset-0 w-full h-full object-cover opacity-40"
+                    className="absolute inset-0 w-full h-full opacity-40"
                 />
                 <div className="relative z-10 max-w-[1200px] mx-auto px-6 py-16 flex flex-col gap-6">
                     <h1 className="text-5xl font-bold">{game.title}</h1>
@@ -43,7 +43,7 @@ export default function LastGameDetail() {
                             <img
                                 src={getImageSrc(game.icon || game.image)}
                                 alt={game.title}
-                                className="w-14 h-14 rounded-xl"
+                                className="w-14 h-14 rounded-xl object-cover"
                             />
                             <div>
                                 <p className="font-medium">{game.rating || "4.5"}</p>

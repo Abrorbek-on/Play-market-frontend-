@@ -11,72 +11,15 @@ import { Link } from 'react-router-dom';
 
 function Apps() {
 
-    const games = [
-        {
-            id: 1,
-            title: "Explore the new world of adventure and fun.",
-            name: "Adventure Quest",
-            company: "Adventure Corp.",
-            imgMain: "/assets/image copy 2.png",
-            imgIcon: "/assets/image copy.png",
-            endsOn: "11/05"
-        },
-        {
-            id: 2,
-            title: "Challenge your friends in exciting matches.",
-            name: "Football League",
-            company: "Sports Games Ltd.",
-            imgMain: "/assets/image copy 2.png",
-            imgIcon: "/assets/image copy.png",
-            endsOn: "12/05"
-        },
-        {
-            id: 3,
-            title: "Challenge your friends in exciting matches.",
-            name: "Football League",
-            company: "Sports Games Ltd.",
-            imgMain: "/assets/image copy 2.png",
-            imgIcon: "/assets/image copy.png",
-            endsOn: "12/05"
-        },
-        {
-            id: 4,
-            title: "Challenge your friends in exciting matches.",
-            name: "Football League",
-            company: "Sports Games Ltd.",
-            imgMain: "/assets/image copy 2.png",
-            imgIcon: "/assets/image copy.png",
-            endsOn: "12/05"
-        },
-    ];
+    const [appsdata, setappsdata] = useState([]);
 
+    useEffect(() => {
+        fetch("http://localhost:5000/banners")
+            .then((res) => res.json())
+            .then((data) => setappsdata(data))
+            .catch((err) => console.error(err));
+    }, []);
 
-    const appsdata = [
-        {
-            id: 1,
-            title: "Truecaller: Phone Call Blocker",
-            company: "Truecaller",
-            age: "12+",
-            img: "/assets/image copy.png",
-            percentage: "100%",
-        },
-        {
-            id: 2,
-            title: "Avast Security & VPN",
-            company: "Avast",
-            age: "7+",
-            img: "/assets/image copy.png",
-            percentage: "95%",
-        },
-        {
-            id: 3,
-            title: "Kaspersky Mobile Security",
-            company: "Kaspersky",
-            age: "3+",
-            img: "/assets/image copy.png",
-            percentage: "90%",
-        },
-    ];
 
     function chunkArray(array, size) {
         const result = [];
@@ -112,6 +55,15 @@ function Apps() {
             .catch(err => console.error(err));
     }, []);
 
+    const [games, setGames] = useState([]);
+
+    useEffect(() => {
+        fetch("http://localhost:5000/games")
+            .then((res) => res.json())
+            .then((data) => setGames(data))
+            .catch((err) => console.error(err));
+    }, []);
+
 
     const slides = chunkArray(topApps, 9);
 
@@ -121,67 +73,69 @@ function Apps() {
 
 
 
-            <section className="max-w-[1400px] mx-auto mt-10 px-4">
+            <section className="max-w-[1400px] mx-auto mt-12 px-4">
                 <Swiper
                     modules={[Navigation, Pagination]}
                     navigation
                     pagination={{ clickable: true }}
-                    spaceBetween={30}
+                    spaceBetween={40}
                     slidesPerView={1}
+                    className="rounded-3xl"
                 >
                     {appsdata.map((app) => (
                         <SwiperSlide key={app.id}>
-                            <div className="bg-gradient-to-r from-white to-blue-50 shadow-xl rounded-3xl flex items-center overflow-hidden border border-gray-100">
+                            <div className="flex flex-col md:flex-row items-center bg-white border border-gray-200 rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-lg">
 
-                                <div className="flex-1 p-8">
-                                    <span className="text-xs font-medium text-blue-600 bg-blue-100 px-3 py-1 rounded-full">
-                                        🔔 Update available
+                                <div className="flex-1 p-10">
+                                    <span className="text-xs font-semibold text-blue-500 bg-blue-100 px-3 py-1 rounded-full">
+                                        Update available
                                     </span>
 
-                                    <h2 className="text-3xl font-bold text-gray-800 mt-6 mb-8">
+                                    <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mt-5 mb-8">
                                         Choose your protection level
                                     </h2>
 
-                                    <div className="flex items-center gap-4">
+                                    <div className="flex items-center gap-5">
                                         <img
                                             src={app.img}
                                             alt={app.title}
-                                            className="w-14 h-14 rounded-2xl shadow-md"
+                                            className="w-16 h-16 rounded-2xl border border-gray-100"
                                         />
+
                                         <div>
-                                            <p className="font-semibold text-lg">{app.title}</p>
+                                            <p className="font-semibold text-lg text-gray-800">{app.title}</p>
                                             <p className="text-sm text-gray-500">
-                                                {app.company} • {app.age}
+                                                {app.company} • {app.age || "Everyone"}
                                             </p>
                                         </div>
-                                        <button className="ml-auto bg-gradient-to-r from-green-500 to-green-600 text-white text-sm px-5 py-2 rounded-xl shadow hover:from-green-600 hover:to-green-700 transition-all duration-200">
+
+                                        <button className="ml-auto bg-blue-600 hover:bg-blue-700 text-white text-sm px-5 py-2 rounded-xl transition-all duration-200">
                                             Install
                                         </button>
                                     </div>
                                 </div>
 
-                                <div className="relative w-1/2 bg-gradient-to-b from-blue-100 to-white p-8 flex justify-center items-center">
+                                <div className="relative w-full md:w-1/2 bg-gray-50 p-10 flex justify-center items-center">
                                     <div className="text-center">
                                         <div className="relative">
-                                            <div className="w-44 h-80 mx-auto bg-white rounded-[2rem] border-2 border-gray-200 flex items-center justify-center shadow-lg">
-                                                <div>
-                                                    <div className="text-green-600 text-5xl font-extrabold">
-                                                        {app.percentage}
-                                                    </div>
-
-                                                    <div className="mt-6">
-                                                        <div className="relative w-36 h-6 bg-gradient-to-r from-red-500 via-yellow-400 to-green-500 rounded-full overflow-hidden mx-auto">
-                                                            <div className="absolute left-0 top-0 bottom-0 bg-white/40 animate-pulse w-full"></div>
-                                                            <div className="absolute right-0 top-0 bottom-0 w-6 bg-white border-2 border-green-500 rounded-full transform translate-x-1/2 shadow"></div>
-                                                        </div>
+                                            <div className="w-40 h-72 mx-auto bg-white rounded-[2rem] border border-gray-200 flex flex-col items-center justify-center shadow-sm">
+                                                <div className="text-green-600 text-5xl font-bold">
+                                                    {app.percentage || "85%"}
+                                                </div>
+                                                <div className="mt-6">
+                                                    <div className="relative w-36 h-5 bg-gray-200 rounded-full overflow-hidden mx-auto">
+                                                        <div
+                                                            className="absolute left-0 top-0 h-full bg-gradient-to-r from-red-500 via-yellow-400 to-green-500"
+                                                            style={{ width: app.percentage || "85%" }}
+                                                        ></div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <button className="absolute right-4 top-1/2 -translate-y-1/2 bg-white shadow-md p-3 rounded-full hover:bg-gray-100 transition">
-                                        <ArrowRight size={22} className="text-gray-700" />
+                                    <button className="absolute right-6 top-1/2 -translate-y-1/2 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full transition">
+                                        <ArrowRight size={20} />
                                     </button>
                                 </div>
                             </div>
@@ -189,6 +143,7 @@ function Apps() {
                     ))}
                 </Swiper>
             </section>
+
 
             <section className="max-w-[1400px] mx-auto mt-10">
                 <strong className="text-[25px]">Top charts</strong>
@@ -269,7 +224,7 @@ function Apps() {
                                     Ends on {game.endsOn}
                                 </div>
 
-                                <div className="absolute bottom-24 left-6 text-white drop-shadow-lg">
+                                <div className="absolute bottom-30 left-6 text-white drop-shadow-lg">
                                     <p className="text-2xl font-bold">{game.title}</p>
                                 </div>
 

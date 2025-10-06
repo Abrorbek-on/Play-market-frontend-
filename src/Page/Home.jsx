@@ -41,9 +41,6 @@ function Home() {
             .catch((err) => console.error(err));
     }, []);
 
-    // const apps = appsData[active] || [];
-    // const filteredApps = appsData[active] || [];
-
     const [topApps, setTopApps] = useState([]);
 
     useEffect(() => {
@@ -81,8 +78,6 @@ function Home() {
     return (
         <>
             <Navbar />
-
-
             <section className="max-w-[1400px] mx-auto mt-10 px-4">
                 <Swiper
                     modules={[Navigation, Pagination]}
@@ -185,6 +180,16 @@ function Home() {
                                             <p className="text-xs text-gray-500">{app.category}</p>
                                             <span className="text-sm">{app.rating}</span>
                                         </div>
+                                        <div className='ml-[130px]'>
+                                            <Link
+                                                to={`/instal`}
+                                                className="bg-gradient-to-r from-blue-400 to-indigo-500 hover:from-blue-500 hover:to-indigo-600 text-white rounded-2xl h-[40px] px-6 flex items-center justify-center font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+                                            >
+                                                Install
+                                            </Link>
+
+                                        </div>
+
                                     </div>
                                 ))}
                             </div>
