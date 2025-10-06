@@ -5,15 +5,23 @@ import Footer from "../Components/Footer";
 function Kids() {
     const [active, setActive] = useState("ALL");
     const [appsData, setAppsData] = useState([]);
+    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         fetch("http://localhost:5000/kids-games")
-            .then(res => res.json())
-            .then(data => {
-                console.log("Fetched data:", data);
-                setAppsData(data);
+            .then(res => {
+                if (!res.ok) throw new Error("Network response was not ok");
+                return res.json();
             })
-            .catch(err => console.error("Error fetching data:", err));
+            .then(data => {
+                setAppsData(data);
+                setLoading(false);
+            })
+            .catch(err => {
+                setError(err.message);
+                setLoading(false);
+            });
     }, []);
 
     const filters = [
@@ -23,10 +31,9 @@ function Kids() {
         { id: "FROM_9_TO_12", label: "Ages 9-12" },
     ];
 
-    const filteredApps =        
-        active === "ALL"
-            ? appsData
-            : appsData.filter(app => app.ageGroup === active);
+    const filteredApps = active === "ALL"
+        ? appsData
+        : appsData.filter(app => app.ageGroup === active);
 
     return (
         <>
@@ -34,7 +41,7 @@ function Kids() {
 
             <div>
                 <video
-                    className="w-full"
+                    className="w-full max-h-[500px] object-cover"
                     src="assets/Screencast from 2025-10-01 16-02-06.mp4"
                     autoPlay
                     loop
@@ -63,12 +70,12 @@ function Kids() {
                     ))}
                 </div>
 
-                <div className="bg-[#11485a] text-white h-[300px] rounded-xl max-w-[1400px] mx-auto mt-12 p-10 flex justify-between items-center">
+                <div className="bg-[#11485a] text-white h-[300px] rounded-xl max-w-[1400px] mx-auto mt-12 p-10 flex flex-col md:flex-row justify-between items-center">
                     <div>
                         <h2 className="text-[40px] font-bold">Stand Up to Bullying</h2>
                         <p className="mt-2 text-[30px] opacity-90">Celebrate empathy & courage</p>
                     </div>
-                    <div className="text-right font-bold text-7xl leading-tight">
+                    <div className="text-right font-bold text-7xl leading-tight mt-4 md:mt-0">
                         ACT{" "}
                         <span className="bg-white text-[#11485a] px-2 py-0.5 rounded ml-2">TO</span>
                         <br />CHANGE
@@ -77,19 +84,27 @@ function Kids() {
 
                 <h2 className="text-[28px] font-bold mb-6 mt-10">New & updated</h2>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-8 gap-6">
-                    {filteredApps.map((app, index) => (
-                        <div key={index} className="text-center">
-                            <img
-                                src={app.img}
-                                alt={app.title}
-                                className="w-[130px] h-[120px] rounded-xl mx-auto object-cover"
-                            />
-                            <p className="mt-2 text-[16px] font-medium">{app.title}</p>
-                            <p className="text-sm text-gray-600">{app.rating} ★</p>
-                        </div>
-                    ))}
-                </div>
+                {loading ? (
+                    <p className="text-center text-gray-500">Loading...</p>
+                ) : error ? (
+                    <p className="text-center text-red-500">{error}</p>
+                ) : filteredApps.length === 0 ? (
+                    <p className="text-center text-gray-500">No apps found</p>
+                ) : (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-8 gap-6">
+                        {filteredApps.map((app) => (
+                            <div key={app.id || app.title} className="text-center">
+                                <img
+                                    src={app.img}
+                                    alt={app.title}
+                                    className="w-[130px] h-[120px] rounded-xl mx-auto object-cover"
+                                />
+                                <p className="mt-2 text-[16px] font-medium">{app.title}</p>
+                                <p className="text-sm text-gray-600">{app.rating} ★</p>
+                            </div>
+                        ))}  
+                    </div>
+                )}
             </section>
 
             <Footer />
