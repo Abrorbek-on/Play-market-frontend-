@@ -10,6 +10,25 @@
         "install": "Install",
         "endsOn": "Ends on {{date}}"
     },
+    
+        "kids": {
+            "title": "Teacher Approved apps & games",
+            "filters": {
+                "all": "All ages up to 12",
+                "upTo5": "Ages up to 5",
+                "from6to8": "Ages 6-8",
+                "from9to12": "Ages 9-12"
+            },
+            "bullying": {
+                "title": "Stand Up to Bullying",
+                "subtitle": "Celebrate empathy & courage",
+                "cta": "ACT TO CHANGE"
+            },
+            "newUpdated": "New & updated",
+            "loading": "Loading...",
+            "noApps": "No apps found"
+    },
+
     "footer": {
         "googlePlay": "Google Play",
         "playPass": "Play Pass",

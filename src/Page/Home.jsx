@@ -48,7 +48,6 @@ function Home() {
         fetch(`http://localhost:5000/apps/category/${encodeURIComponent(active)}`)
             .then(res => res.json())
             .then(data => {
-                console.log(data);
                 setTopApps(data)
             })
             .catch(err => console.error(err));
@@ -61,9 +60,7 @@ function Home() {
     }, []);
 
 
-
     const slides = chunkArray(topApps, 9);
-
     const [lastGames, setLastGames] = useState([]);
 
     useEffect(() => {
@@ -72,8 +69,6 @@ function Home() {
             .then(data => setLastGames(data))
             .catch(err => console.error(err));
     }, []);
-
-
 
     return (
         <>
@@ -84,7 +79,12 @@ function Home() {
                     navigation
                     pagination={{ clickable: true }}
                     spaceBetween={30}
-                    slidesPerView={2.5}
+                    slidesPerView={1.2}
+                    breakpoints={{
+                        640: { slidesPerView: 1.5 },
+                        768: { slidesPerView: 2 },
+                        1024: { slidesPerView: 2.5 },
+                    }}
                     className="pb-10"
                 >
                     {games.map((game) => (
@@ -102,20 +102,20 @@ function Home() {
                                     Ends on {game.endsOn}
                                 </div>
 
-                                <div className="absolute bottom-30 left-6 text-white drop-shadow-lg">
+                                <div className="absolute bottom-28 left-6 text-white drop-shadow-lg">
                                     <p className="text-2xl font-bold">{game.title}</p>
                                 </div>
 
-                                <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between bg-white/90 backdrop-blur-md rounded-xl p-4 shadow-lg">
-                                    <div className="flex items-center gap-4">
+                                <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row items-center sm:justify-between bg-white/90 dark:bg-gray-800/90 backdrop-blur-md rounded-xl p-4 shadow-lg transition-colors duration-300">
+                                    <div className="flex items-center gap-4 mb-4 sm:mb-0">
                                         <img
                                             src={game.imgIcon}
                                             alt={`${game.name} icon`}
-                                            className="w-12 h-12 rounded-full object-cover border border-gray-200"
+                                            className="w-12 h-12 rounded-full object-cover border border-gray-200 dark:border-gray-700"
                                         />
                                         <div>
-                                            <p className="text-lg font-semibold text-gray-800">{game.name}</p>
-                                            <p className="text-sm text-gray-500">{game.company}</p>
+                                            <p className="text-lg font-semibold text-gray-800 dark:text-gray-100">{game.name}</p>
+                                            <p className="text-sm text-gray-500 dark:text-gray-400">{game.company}</p>
                                         </div>
                                     </div>
 
@@ -131,7 +131,6 @@ function Home() {
                     ))}
                 </Swiper>
             </section>
-
 
             <section className="max-w-[1400px] mx-auto mt-10">
                 <strong className="text-[25px]">Top charts</strong>
@@ -182,7 +181,7 @@ function Home() {
                                         </div>
                                         <div className='ml-[130px]'>
                                             <Link
-                                                to={`/instal`}
+                                                to={`/instal/${app.id}`}
                                                 className="bg-gradient-to-r from-blue-400 to-indigo-500 hover:from-blue-500 hover:to-indigo-600 text-white rounded-2xl h-[40px] px-6 flex items-center justify-center font-medium transition-all duration-300 shadow-md hover:shadow-lg"
                                             >
                                                 Install

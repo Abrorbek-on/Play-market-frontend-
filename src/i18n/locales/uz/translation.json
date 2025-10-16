@@ -10,6 +10,26 @@
         "install": "O‘rnatish",
         "endsOn": "Tugash sanasi: {{date}}"
     },
+    
+        "kids": {
+            "title": "O‘qituvchi tavsiya etgan ilovalar va o‘yinlar",
+            "filters": {
+                "all": "12 yoshgacha barchasi",
+                "upTo5": "5 yoshgacha",
+                "from6to8": "6–8 yosh",
+                "from9to12": "9–12 yosh"
+            },
+            "bullying": {
+                "title": "Zo‘ravonlikka qarshi turing",
+                "subtitle": "Mehr-shafqat va jasoratni nishonlang",
+                "cta": "HARAKAT QILING O‘ZGARISH UCHUN"
+            },
+            "newUpdated": "Yangi va yangilangan",
+            "loading": "Yuklanmoqda...",
+            "noApps": "Ilovalar topilmadi"
+        },
+    
+
     "footer": {
         "googlePlay": "Google Play",
         "playPass": "Play Pass",

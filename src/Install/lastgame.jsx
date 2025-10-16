@@ -50,7 +50,7 @@ export default function LastGameDetail() {
                                 <p className="text-gray-400 text-sm">{game.reviews || "10k reviews"}</p>
                             </div>
                         </div>
-                        <div>
+                        <div>              
                             <p className="font-medium">{game.downloads || "1M+"}</p>
                             <p className="text-gray-400 text-sm">Downloads</p>
                         </div>

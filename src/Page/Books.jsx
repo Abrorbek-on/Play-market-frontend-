@@ -7,6 +7,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Footer from '../Components/Footer';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 function Books() {
 
@@ -134,6 +135,15 @@ function Books() {
                                             <h3 className="font-semibold">{app.name}</h3>
                                             <p className="text-xs text-gray-500">{app.category}</p>
                                             <span className="text-sm">{app.rating}</span>
+                                        </div>
+                                        <div className='ml-[130px]'>
+                                            <Link
+                                                to={`/instal/${app.id}`}
+                                                className="bg-gradient-to-r from-blue-400 to-indigo-500 hover:from-blue-500 hover:to-indigo-600 text-white rounded-2xl h-[40px] px-6 flex items-center justify-center font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+                                            >
+                                                Install
+                                            </Link>
+
                                         </div>
                                     </div>
                                 ))}

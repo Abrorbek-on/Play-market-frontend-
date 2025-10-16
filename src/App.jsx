@@ -11,6 +11,7 @@ import Kids from "./Page/Kids";
 import AppDetail from "./Install/install";
 import LastGameDetail from "./Install/lastgame";
 import Charts_install from "./Install/charts_install";
+import Appinstall from "./Install/app.install";
 
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
                 <Route path="/install/:id" element={<AppDetail />} />
                 <Route path="/installl/:id" element={<LastGameDetail />} />
                 <Route path="/instal/:id" element={<Charts_install />} />
+                <Route path="/app/install/:id" element={<Appinstall />} />
 
 
                 <Route path="/register" element={<Register />} />

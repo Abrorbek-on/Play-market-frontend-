@@ -102,7 +102,7 @@ function Kids() {
                                 <p className="mt-2 text-[16px] font-medium">{app.title}</p>
                                 <p className="text-sm text-gray-600">{app.rating} ★</p>
                             </div>
-                        ))}  
+                        ))}
                     </div>
                 )}
             </section>
