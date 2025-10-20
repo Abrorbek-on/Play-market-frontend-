@@ -84,14 +84,14 @@ function Apps() {
                 >
                     {appsdata.map((app) => (
                         <SwiperSlide key={app.id}>
-                            <div className="flex flex-col md:flex-row items-center bg-white border border-gray-200 rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-lg">
+                            <div className="flex flex-col md:flex-row items-center shadow-2xl rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-lg">
 
                                 <div className="flex-1 p-10">
-                                    <span className="text-xs font-semibold text-blue-500 bg-blue-100 px-3 py-1 rounded-full">
+                                    <span className="text-xs font-semibold text-blue-500 px-3 py-1 rounded-full">
                                         Update available
                                     </span>
 
-                                    <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mt-5 mb-8">
+                                    <h2 className="text-2xl md:text-3xl font-bold mt-5 mb-8">
                                         Choose your protection level
                                     </h2>
 
@@ -103,27 +103,30 @@ function Apps() {
                                         />
 
                                         <div>
-                                            <p className="font-semibold text-lg text-gray-800">{app.title}</p>
+                                            <p className="font-semibold text-lg">{app.title}</p>
                                             <p className="text-sm text-gray-500">
                                                 {app.company} • {app.age || "Everyone"}
                                             </p>
                                         </div>
 
-                                        <button className="ml-auto bg-blue-600 hover:bg-blue-700 text-white text-sm px-5 py-2 rounded-xl transition-all duration-200">
+                                        <Link
+                                            to={`/app/install/${app.id}`}
+                                            className="ml-auto bg-blue-600 hover:bg-blue-700 text-sm px-5 py-2 rounded-xl transition-all duration-200"
+                                        >
                                             Install
-                                        </button>
+                                        </Link>
                                     </div>
                                 </div>
 
-                                <div className="relative w-full md:w-1/2 bg-gray-50 p-10 flex justify-center items-center">
+                                <div className="relative w-full md:w-1/2 p-10 flex justify-center items-center">
                                     <div className="text-center">
                                         <div className="relative">
-                                            <div className="w-40 h-72 mx-auto bg-white rounded-[2rem] border border-gray-200 flex flex-col items-center justify-center shadow-sm">
+                                            <div className="w-40 h-72 mx-auto rounded-[2rem] border border-gray-200 flex flex-col items-center justify-center shadow-sm">
                                                 <div className="text-green-600 text-5xl font-bold">
                                                     {app.percentage || "85%"}
                                                 </div>
                                                 <div className="mt-6">
-                                                    <div className="relative w-36 h-5 bg-gray-200 rounded-full overflow-hidden mx-auto">
+                                                    <div className="relative w-36 h-5 rounded-full overflow-hidden mx-auto">
                                                         <div
                                                             className="absolute left-0 top-0 h-full bg-gradient-to-r from-red-500 via-yellow-400 to-green-500"
                                                             style={{ width: app.percentage || "85%" }}
@@ -133,10 +136,6 @@ function Apps() {
                                             </div>
                                         </div>
                                     </div>
-
-                                    <button className="absolute right-6 top-1/2 -translate-y-1/2 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full transition">
-                                        <ArrowRight size={20} />
-                                    </button>
                                 </div>
                             </div>
                         </SwiperSlide>
@@ -145,114 +144,160 @@ function Apps() {
             </section>
 
 
-            <section className="max-w-[1400px] mx-auto mt-10">
-                <strong className="text-[25px]">Top charts</strong>
+            <section className="max-w-[1400px] mx-auto mt-10 px-4">
+                <strong className="text-[25px] block mb-5">Top charts</strong>
 
-                <div className="max-w-[1400px] m-auto flex gap-3 mt-5 px-3">
+                <div className="flex flex-wrap gap-3 justify-center sm:justify-start mb-6">
                     {devices.map((device) => (
                         <button
                             key={device.id}
                             onClick={() => setActive(device.name)}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm sm:text-base transition 
-                                        ${active === device.name
-                                    ? "bg-green-100 text-green-700 border-green-500"
-                                    : "text-gray-600 border-gray-300"}
-                                                `}
+                            className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm sm:text-base transition-all duration-300 
+          ${active === device.name
+                                    ? "bg-green-100 text-green-700 border-green-500 shadow-sm"
+                                    : "text-gray-600 border-gray-300 hover:border-green-400 hover:text-green-600"}
+        `}
                         >
                             {device.name}
                         </button>
                     ))}
                 </div>
 
-                <Swiper
-                    modules={[Navigation, Pagination]}
-                    navigation
-                    pagination={{ clickable: true }}
-                    spaceBetween={20}
-                    slidesPerView={1}
-                >
-                    {slides.map((group, pageIndex) => (
-                        <SwiperSlide key={pageIndex}>
-                            <div className="grid grid-cols-3 gap-6">
-                                {group.map((app, index) => (
-                                    <div
-                                        key={app.id}
-                                        className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-100 transition"
-                                    >
-                                        <span className="text-lg font-bold w-6">
-                                            {pageIndex * 9 + index + 1}
-                                        </span>
-                                        <img
-                                            src={app.img}
-                                            alt={app.name}
-                                            className="w-12 h-12 rounded-lg object-cover"
-                                        />
-                                        <div className="flex flex-col">
-                                            <h3 className="font-semibold">{app.name}</h3>
-                                            <p className="text-xs text-gray-500">{app.category}</p>
-                                            <span className="text-sm">{app.rating}</span>
+                <div className="block md:hidden">
+                    <Swiper
+                        modules={[Navigation, Pagination]}
+                        navigation
+                        pagination={{ clickable: true }}
+                        spaceBetween={20}
+                        slidesPerView={1}
+                        className="pb-10"
+                    >
+                        {slides.map((group, pageIndex) => (
+                            <SwiperSlide key={pageIndex}>
+                                <div className="grid grid-cols-1 gap-4">
+                                    {group.map((app, index) => (
+                                        <div
+                                            key={app.id}
+                                            className="flex items-center gap-3 p-4 rounded-xl border border-gray-200 hover:border-green-400 hover:shadow-md transition-all duration-300"
+                                        >
+                                            <span className="text-lg font-bold text-gray-700 w-6">
+                                                {pageIndex * 9 + index + 1}
+                                            </span>
+                                            <img
+                                                src={app.img}
+                                                alt={app.name}
+                                                className="w-12 h-12 rounded-xl object-cover shadow-sm"
+                                            />
+                                            <div className="flex flex-col">
+                                                <h3 className="font-semibold text-gray-800">{app.name}</h3>
+                                                <p className="text-xs text-gray-500">{app.category}</p>
+                                                <span className="text-sm text-yellow-600 font-medium">
+                                                    ⭐ {app.rating}
+                                                </span>
+                                            </div>
+                                            <div className="ml-auto">
+                                                <Link
+                                                    to={`/instal/${app.id}`}
+                                                    className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white text-sm px-6 py-2 rounded-2xl font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+                                                >
+                                                    Install
+                                                </Link>
+                                            </div>
                                         </div>
-                                        <div className='ml-[130px]'>
-                                            <Link
-                                                to={`/instal/${app.id}`}
-                                                className="bg-gradient-to-r from-blue-400 to-indigo-500 hover:from-blue-500 hover:to-indigo-600 text-white rounded-2xl h-[40px] px-6 flex items-center justify-center font-medium transition-all duration-300 shadow-md hover:shadow-lg"
-                                            >
-                                                Install
-                                            </Link>
+                                    ))}
+                                </div>
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                </div>
 
-                                        </div>
-                                    </div>
-                                ))}
+                <div className="hidden md:grid grid-cols-3 gap-6 mt-[30px]">
+                    {slides.flat().map((app, index) => (
+                        <div
+                            key={app.id}
+                            className="flex items-center gap-3 p-4 rounded-xl border border-gray-200 hover:border-green-400 hover:shadow-md transition-all duration-300"
+                        >
+                            <span className="text-lg font-bold text-gray-700 w-6">{index + 1}</span>
+                            <img
+                                src={app.img}
+                                alt={app.name}
+                                className="w-12 h-12 rounded-xl object-cover shadow-sm"
+                            />
+                            <div className="flex flex-col">
+                                <h3 className="font-semibold text-gray-800">{app.name}</h3>
+                                <p className="text-xs text-gray-500">{app.category}</p>
+                                <span className="text-sm text-yellow-600 font-medium">
+                                    ⭐ {app.rating}
+                                </span>
                             </div>
-                        </SwiperSlide>
+                            <div className="ml-auto">
+                                <Link
+                                    to={`/instal/${app.id}`}
+                                    className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-sm px-6 py-2 rounded-2xl font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+                                >
+                                    Install
+                                </Link>
+                            </div>
+                        </div>
                     ))}
-                </Swiper>
+                </div>
             </section>
 
+
             <section className="max-w-[1400px] mx-auto mt-10 px-4">
+                <strong className="text-[25px] block mb-5">Top Games</strong>
+
                 <Swiper
-                    modules={[Navigation, Pagination]}
+                    spaceBetween={25}
+                    loop={true}
                     navigation
                     pagination={{ clickable: true }}
-                    spaceBetween={30}
-                    slidesPerView={2.5}
+                    modules={[Navigation, Pagination]}
+                    breakpoints={{
+                        320: { slidesPerView: 1 },
+                        640: { slidesPerView: 1.5 },
+                        1024: { slidesPerView: 2.5 },
+                    }}
                     className="pb-10"
                 >
                     {games.map((game) => (
                         <SwiperSlide key={game.id}>
-                            <div className="relative group">
-                                <div className="overflow-hidden rounded-2xl shadow-lg">
+                            <div className="rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transform hover:scale-[1.03] transition-all duration-500 relative group bg-white">
+
+                                <div className="relative w-full h-[350px] sm:h-[400px]">
                                     <img
                                         src={game.imgMain}
                                         alt={game.name}
-                                        className="w-full h-[400px] object-cover rounded-2xl transition-transform duration-500 group-hover:scale-105"
+                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
+
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+
+                                    <div className="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-xs sm:text-sm font-semibold rounded-tl-xl rounded-br-xl px-4 py-1 shadow-md">
+                                        Ends on {game.endsOn}
+                                    </div>
+
+                                    <div className="absolute bottom-24 left-6 text-white drop-shadow-lg">
+                                        <p className="text-xl sm:text-2xl font-bold">{game.title}</p>
+                                    </div>
                                 </div>
 
-                                <div className="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-sm font-semibold rounded-tl-2xl rounded-br-2xl px-4 py-1 shadow-md">
-                                    Ends on {game.endsOn}
-                                </div>
-
-                                <div className="absolute bottom-30 left-6 text-white drop-shadow-lg">
-                                    <p className="text-2xl font-bold">{game.title}</p>
-                                </div>
-
-                                <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between bg-white/90 backdrop-blur-md rounded-xl p-4 shadow-lg">
-                                    <div className="flex items-center gap-4">
+                                <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between backdrop-blur-md bg-white/70 p-4 sm:p-5 rounded-t-2xl">
+                                    <div className="flex items-center gap-3 sm:gap-4">
                                         <img
                                             src={game.imgIcon}
                                             alt={`${game.name} icon`}
-                                            className="w-12 h-12 rounded-full object-cover border border-gray-200"
+                                            className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border border-gray-200 shadow-sm"
                                         />
                                         <div>
-                                            <p className="text-lg font-semibold text-gray-800">{game.name}</p>
-                                            <p className="text-sm text-gray-500">{game.company}</p>
+                                            <p className="text-base sm:text-lg font-semibold text-gray-800">{game.name}</p>
+                                            <p className="text-xs sm:text-sm text-gray-500">{game.company}</p>
                                         </div>
                                     </div>
 
                                     <Link
                                         to={`/install/${game.id}`}
-                                        className="bg-gradient-to-r from-blue-400 to-indigo-500 hover:from-blue-500 hover:to-indigo-600 text-white rounded-2xl h-[40px] px-6 flex items-center justify-center font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+                                        className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-2xl h-[38px] sm:h-[42px] px-5 sm:px-6 flex items-center justify-center font-medium transition-all duration-300 shadow-md hover:shadow-lg"
                                     >
                                         Install
                                     </Link>
@@ -262,7 +307,6 @@ function Apps() {
                     ))}
                 </Swiper>
             </section>
-
             <Footer />
         </>
     )

@@ -86,7 +86,7 @@ export default function Charts_install() {
                     <Play size={18} /> Watch Trailer
                 </button>
 
-               
+
             </div>
         </div>
     );
